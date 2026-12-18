@@ -303,7 +303,7 @@
     </div>
     <div class="form-group">
       <label>期別フォルダ *</label>
-      <input type="text" id="genInput" list="genSuggestions" placeholder="例：1期生 / 2期生 / 3期生" oninput="renderModalMemberChips()" />
+      <input type="text" id="genInput" list="genSuggestions" placeholder="例：1期生 / 6期生 / 7期生" oninput="renderModalMemberChips()" />
       <datalist id="genSuggestions"></datalist>
       <div class="quick-gen-row">
         <button type="button" class="quick-gen-btn" onclick="setGenInput('1期生')">1期生</button>
@@ -311,6 +311,8 @@
         <button type="button" class="quick-gen-btn" onclick="setGenInput('3期生')">3期生</button>
         <button type="button" class="quick-gen-btn" onclick="setGenInput('4期生')">4期生</button>
         <button type="button" class="quick-gen-btn" onclick="setGenInput('5期生')">5期生</button>
+        <button type="button" class="quick-gen-btn" onclick="setGenInput('6期生')">6期生</button>
+        <button type="button" class="quick-gen-btn" onclick="setGenInput('7期生')">7期生</button>
       </div>
     </div>
     <div class="form-group">
@@ -368,7 +370,7 @@
     </div>
     <div class="form-group">
       <label>期別</label>
-      <input type="text" id="orderGenInput" placeholder="例：1期生" oninput="loadOrderGenEditor()" />
+      <input type="text" id="orderGenInput" placeholder="例：1期生 / 6期生 / 7期生" oninput="loadOrderGenEditor()" />
       <div class="quick-gen-row" id="orderGenTabs"></div>
     </div>
     <div class="form-group">
@@ -393,6 +395,7 @@
   const OFFICIAL_ORDER_KEY = 'idol_photocard_official_order_v1';
   const META_BACKUP_KEY = 'idol_photocard_meta_snapshot_v1';
   const DEFAULT_GEN = '未分類';
+  const PRESET_GENS = ['1期生', '2期生', '3期生', '4期生', '5期生', '6期生', '7期生'];
   const COMP_CUTS_3 = ['ヨリ', 'チュウ', 'ヒキ'];
   const COMP_CUTS_4 = ['ヨリ', 'チュウ', 'ヒキ', '座り'];
   const COMP_CUTS_5 = ['ヨリ', 'チュウ', 'ヒキ', '座りヨリ', '座りヒキ'];
@@ -576,7 +579,7 @@
     toggleDeleteConfirm(false);
     const modal = document.getElementById('modalBackdrop');
     const deleteBtn = document.getElementById('deleteBtn');
-    const gens = [...new Set([...Object.keys(officialOrders), ...items.map(i => i.generation || DEFAULT_GEN)])];
+    const gens = [...new Set([...PRESET_GENS, ...Object.keys(officialOrders), ...items.map(i => i.generation || DEFAULT_GEN)])];
     const allMembers = [...new Set([...Object.values(officialOrders).flat(), ...items.map(i => i.member)])];
     const seriesList = [...new Set(items.map(i => i.series))];
 
@@ -884,7 +887,7 @@
 
   function loadOrderGenEditor() {
     editingOrderGen = document.getElementById('orderGenInput').value.trim() || '1期生';
-    const tabGens = [...new Set(['1期生', '2期生', '3期生', '4期生', '5期生', ...Object.keys(officialOrders)])];
+    const tabGens = [...new Set([...PRESET_GENS, ...Object.keys(officialOrders)])];
     document.getElementById('orderGenTabs').innerHTML = tabGens.map(g => `<button type="button" class="quick-gen-btn ${g === editingOrderGen ? 'active' : ''}" onclick="selectOrderGen('${escapeHtml(g)}')">${escapeHtml(g)}</button>`).join('');
     const list = officialOrders[editingOrderGen] || [];
     document.getElementById('bulkOrderInput').value = list.join('\n');
